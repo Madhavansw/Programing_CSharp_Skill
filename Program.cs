@@ -22,7 +22,20 @@ namespace ConsoleApp1
             //PrintCenterTriangle(10);
             //PrintDiamond(10);
             //PrintNumberDesc(10);
-            PrintNumberAse(10);
+            //PrintNumberAse(10);
+            var data = new int?[] { 5, null, 2, 9, null, -1 };
+
+           var _re =  SortDescending(data);
+            _re.ToList().ForEach((x) =>
+            {
+                Console.WriteLine($"items: {x}");
+            });
+             
+           var _res_desc = SortDescending(data, removeNulls: true); // 9, 5, 2, -1
+           foreach(var item in _res_desc)
+            {
+                Console.WriteLine($"items: {item}");
+            }
 
             Console.ReadLine();
         }
