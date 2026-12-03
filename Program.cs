@@ -239,6 +239,38 @@ namespace ConsoleApp1
         }
 
 
+        /// <summary>
+        /// Returns a new array sorted in descending order. The input is not modified.
+        /// </summary>
+        /// <param name="source">The array to sort.</param>
+        /// <param name="removeNulls">
+        /// true: null items are dropped. false (default): null items are treated as 0.
+        /// </param>
+        public static int[] SortDescending(int?[] source, bool removeNulls = false)
+        {
+            if (source == null)
+                throw new ArgumentNullException(nameof(source));
+
+            var values = new int[source.Length];
+            int count = 0;
+
+            foreach (var item in source)
+            {
+                if (item.HasValue)
+                    values[count++] = item.Value;
+                else if (!removeNulls)
+                    values[count++] = 0;
+            }
+
+            // Sort only the filled part (matters when nulls were removed).
+            Array.Sort(values, 0, count);
+            Array.Reverse(values, 0, count);
+
+            if (count != values.Length)
+                Array.Resize(ref values, count);
+
+            return values;
+        }
 
 
 
