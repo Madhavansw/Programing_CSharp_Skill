@@ -1,0 +1,75 @@
+﻿name: CI/CD
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]          # e.g. v1.0.0 triggers a release
+  pull_request:
+    branches: [ main ]
+
+env:
+  SOLUTION: MyApp.sln       # change to your solution file
+  CONFIGURATION: Release
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore packages
+        run: nuget restore ${{ env.SOLUTION }}
+
+      - name: Build
+        run: msbuild ${{ env.SOLUTION }} /p:Configuration=${{ env.CONFIGURATION }} /m /v:minimal
+
+      - name: Setup VSTest
+        uses: darenm/Setup-VSTest@v1.2
+
+      - name: Run tests
+        run: vstest.console.exe **\bin\${{ env.CONFIGURATION }}\*Tests.dll /Logger:trx
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: '**/TestResults/*.trx'
+
+      - name: Upload build output
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-build
+          path: MyApp/bin/Release/    # change to your console project folder
+
+  release:
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: app-build
+          path: publish
+
+      - name: Zip build
+        run: Compress-Archive -Path publish\* -DestinationPath MyApp-${{ github.ref_name }}.zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MyApp-${{ github.ref_name }}.zip
+          generate_release_notes: true
