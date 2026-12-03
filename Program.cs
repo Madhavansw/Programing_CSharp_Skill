@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace ConsoleApp1
 {
+
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using System.Text;
+    using System.Threading.Tasks;
+
+
     public class Program
     {
         static void Main(string[] args)
@@ -38,17 +42,42 @@ namespace ConsoleApp1
             //    }
 
             //    Console.ReadLine();
-            var items = new[] { "Apple", "apple", "APPLE", "Banana" };
+            //var items = new[] { "Apple", "apple", "APPLE", "Banana" };
 
-            var normal = CountOccurrences(items);
-            // { "Apple": 1, "apple": 1, "APPLE": 1, "Banana": 1 }
+            //var normal = CountOccurrences(items);
+            //// { "Apple": 1, "apple": 1, "APPLE": 1, "Banana": 1 }
 
-            var ignoreCase = CountOccurrences(items, StringComparer.OrdinalIgnoreCase);
-            // { "Apple": 3, "Banana": 1 }
+            //var ignoreCase = CountOccurrences(items, StringComparer.OrdinalIgnoreCase);
+            //// { "Apple": 3, "Banana": 1 }
+
+            string[] arr = { "Apple", "apple", "Banana", "Cherry", "Cherry", "Cherry", null };
+
+            // Array -> Dictionary (case-insensitive)
+            var counts = ItemCounter.CountOccurrences(arr, StringComparer.OrdinalIgnoreCase);
+            foreach (var kvp in counts)
+                Console.WriteLine($"{kvp.Key}: {kvp.Value}");
+            // Apple: 2
+            // Banana: 1
+            // Cherry: 3
+
+            // Count -> items
+            var byCount = ItemCounter.GroupItemsByCount(arr, StringComparer.OrdinalIgnoreCase);
+            foreach (var kvp in byCount)
+                Console.WriteLine($"count {kvp.Key}: {string.Join(", ", kvp.Value)}");
+            // count 2: Apple
+            // count 1: Banana
+            // count 3: Cherry
+
+            // Dictionary -> sorted Array
+            var sorted = ItemCounter.ToSortedArray(counts);
+            foreach (var kvp in sorted)
+                Console.WriteLine($"{kvp.Key}: {kvp.Value}");
+            // Cherry: 3
+            // Apple: 2
+            // Banana: 1
 
 
-
-            Console.WriteLine(ignoreCase["apple"]); // 3, lookup also ignores case
+            //Console.WriteLine(ignoreCase["apple"]); // 3, lookup also ignores case
         }
 
         public static void PrintRectangle(int? rows = 5, int? column = null)
