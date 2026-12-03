@@ -23,21 +23,32 @@ namespace ConsoleApp1
             //PrintDiamond(10);
             //PrintNumberDesc(10);
             //PrintNumberAse(10);
-            var data = new int?[] { 5, null, 2, 9, null, -1 };
+            //    var data = new int?[] { 5, null, 2, 9, null, -1 };
 
-           var _re =  SortDescending(data);
-            _re.ToList().ForEach((x) =>
-            {
-                Console.WriteLine($"items: {x}");
-            });
-             
-           var _res_desc = SortDescending(data, removeNulls: true); // 9, 5, 2, -1
-           foreach(var item in _res_desc)
-            {
-                Console.WriteLine($"items: {item}");
-            }
+            //   var _re =  SortDescending(data);
+            //    _re.ToList().ForEach((x) =>
+            //    {
+            //        Console.WriteLine($"items: {x}");
+            //    });
 
-            Console.ReadLine();
+            //   var _res_desc = SortDescending(data, removeNulls: true); // 9, 5, 2, -1
+            //   foreach(var item in _res_desc)
+            //    {
+            //        Console.WriteLine($"items: {item}");
+            //    }
+
+            //    Console.ReadLine();
+            var items = new[] { "Apple", "apple", "APPLE", "Banana" };
+
+            var normal = CountOccurrences(items);
+            // { "Apple": 1, "apple": 1, "APPLE": 1, "Banana": 1 }
+
+            var ignoreCase = CountOccurrences(items, StringComparer.OrdinalIgnoreCase);
+            // { "Apple": 3, "Banana": 1 }
+
+
+
+            Console.WriteLine(ignoreCase["apple"]); // 3, lookup also ignores case
         }
 
         public static void PrintRectangle(int? rows = 5, int? column = null)
@@ -284,6 +295,24 @@ namespace ConsoleApp1
 
             return values;
         }
+
+        public static Dictionary<string, int> CountOccurrences(
+      IEnumerable<string> items,
+      IEqualityComparer<string> comparer = null)
+        {
+            if (items == null)
+                throw new ArgumentNullException(nameof(items));
+
+            comparer = comparer ?? StringComparer.Ordinal;
+
+            return items
+                .Where(x => x != null)
+                .GroupBy(x => x, comparer)
+                .ToDictionary(g => g.Key, g => g.Count(), comparer);
+        }
+
+
+
 
 
 
