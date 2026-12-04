@@ -46,6 +46,7 @@
     <Compile Include="ItemCounter.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SingleTonPattern.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".github\workflows\CICD.yml" />

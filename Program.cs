@@ -2,7 +2,7 @@
 
 namespace ConsoleApp1
 {
-
+    using Programing_CSharp_Skill;
     using System;
     using System.Collections.Generic;
     using System.IO;
@@ -50,34 +50,46 @@ namespace ConsoleApp1
             //var ignoreCase = CountOccurrences(items, StringComparer.OrdinalIgnoreCase);
             //// { "Apple": 3, "Banana": 1 }
 
-            string[] arr = { "Apple", "apple", "Banana", "Cherry", "Cherry", "Cherry", null };
+            //string[] arr = { "Apple", "apple", "Banana", "Cherry", "Cherry", "Cherry", null };
 
             // Array -> Dictionary (case-insensitive)
-            var counts = ItemCounter.CountOccurrences(arr, StringComparer.OrdinalIgnoreCase);
-            foreach (var kvp in counts)
-                Console.WriteLine($"{kvp.Key}: {kvp.Value}");
+            //var counts = ItemCounter.CountOccurrences(arr, StringComparer.OrdinalIgnoreCase);
+            //foreach (var kvp in counts)
+            //    Console.WriteLine($"{kvp.Key}: {kvp.Value}");
             // Apple: 2
             // Banana: 1
             // Cherry: 3
 
             // Count -> items
-            var byCount = ItemCounter.GroupItemsByCount(arr, StringComparer.OrdinalIgnoreCase);
-            foreach (var kvp in byCount)
-                Console.WriteLine($"count {kvp.Key}: {string.Join(", ", kvp.Value)}");
+            //var byCount = ItemCounter.GroupItemsByCount(arr, StringComparer.OrdinalIgnoreCase);
+            //foreach (var kvp in byCount)
+            //    Console.WriteLine($"count {kvp.Key}: {string.Join(", ", kvp.Value)}");
             // count 2: Apple
             // count 1: Banana
             // count 3: Cherry
 
             // Dictionary -> sorted Array
-            var sorted = ItemCounter.ToSortedArray(counts);
-            foreach (var kvp in sorted)
-                Console.WriteLine($"{kvp.Key}: {kvp.Value}");
+            //var sorted = ItemCounter.ToSortedArray(counts);
+            //foreach (var kvp in sorted)
+            //    Console.WriteLine($"{kvp.Key}: {kvp.Value}");
             // Cherry: 3
             // Apple: 2
             // Banana: 1
 
 
             //Console.WriteLine(ignoreCase["apple"]); // 3, lookup also ignores case
+            var  obj1 = SingletonPattern.Instance;
+
+            var  obj2 = SingletonPattern.Instance;
+
+            var  obj3 = SingletonPattern.Instance;
+
+            obj1.ShowMessage();
+
+            Console.WriteLine(obj1 == obj2); // True
+            Console.WriteLine(obj2 == obj3); // True
+            Console.ReadLine();
+
         }
 
         public static void PrintRectangle(int? rows = 5, int? column = null)
