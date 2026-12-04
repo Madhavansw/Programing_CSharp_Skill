@@ -21,10 +21,11 @@ namespace ConsoleApp1
 
             comparer = comparer ?? StringComparer.Ordinal;
 
-            return items
+            var _res = items
                 .Where(x => x != null)
                 .GroupBy(x => x, comparer)
                 .ToDictionary(g => g.Key, g => g.Count(), comparer);
+            return _res;
         }
 
         // Array/list -> Dictionary: count -> list of items with that count
@@ -35,9 +36,10 @@ namespace ConsoleApp1
             if (items == null)
                 throw new ArgumentNullException(nameof(items));
 
-            return CountOccurrences(items, comparer)
+            var _res = CountOccurrences(items, comparer)
                 .GroupBy(kvp => kvp.Value, kvp => kvp.Key)
                 .ToDictionary(g => g.Key, g => g.ToList());
+            return _res;
         }
 
         // Dictionary -> Array, sorted by count (highest first), then by item name
@@ -52,10 +54,11 @@ namespace ConsoleApp1
             if (counts == null)
                 throw new ArgumentNullException(nameof(counts));
 
-            return counts
+            var _res =  counts
                 .OrderByDescending(kvp => kvp.Value)
                 .ThenBy(kvp => kvp.Key, StringComparer.Ordinal)
                 .ToArray();
+            return _res;    
         }
     }
 }
