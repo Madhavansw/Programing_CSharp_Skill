@@ -47,19 +47,4 @@ jobs:
           name: app
           path: Programing_CSharp_Skill.zip
 
-  deploy:
-    needs: build
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))   # changed
-    runs-on: [self-hosted, windows]
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: app
-
-      - name: Install
-        shell: powershell
-        run: |
-          $ErrorActionPreference = "Stop"
-          $target = "C:\Apps\Programing_CSharp_Skill"
-          New-Item -ItemType Directory -Force $target | Out-Null
-          Expand-Archive -Path Programing_CSharp_Skill.zip -DestinationPath $target -Force
+  
