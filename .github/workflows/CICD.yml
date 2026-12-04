@@ -8,7 +8,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: write    # needed to create releases
+  contents: write
 
 jobs:
   build:
@@ -31,11 +31,35 @@ jobs:
           Get-ChildItem -Recurse -Directory -Filter Release |
             Where-Object { $_.Parent.Name -eq 'bin' -and $_.Parent.Parent.Name -notmatch 'Tests?$' } |
             ForEach-Object { Copy-Item $_.FullName "publish\$($_.Parent.Parent.Name)" -Recurse }
-          Compress-Archive -Path publish\* -DestinationPath App.zip
+          Compress-Archive -Path publish\* -DestinationPath Programing_CSharp_Skill.zip
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: App.zip
+          files: Programing_CSharp_Skill.zip
           generate_release_notes: true
+
+      - name: Upload for deployment
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: Programing_CSharp_Skill.zip
+
+  deploy:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+
+      - name: Install
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $target = "C:\Apps\Programing_CSharp_Skill"
+          New-Item -ItemType Directory -Force $target | Out-Null
+          Expand-Archive -Path Programing_CSharp_Skill.zip -DestinationPath $target -Force
