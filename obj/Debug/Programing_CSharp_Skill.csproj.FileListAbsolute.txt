@@ -5,3 +5,11 @@ C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\Prog
 C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.csproj.CoreCompileInputs.cache
 C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.exe
 C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.pdb
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\bin\Debug\Programing_CSharp_Skill.exe.config
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\bin\Debug\Programing_CSharp_Skill.exe
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\bin\Debug\Programing_CSharp_Skill.pdb
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.csproj.AssemblyReference.cache
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.exe.config
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.csproj.CoreCompileInputs.cache
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.exe
+C:\Users\mbakkamuntala\Desktop\InterviewProgramings\Programing_CSharp_Skill\obj\Debug\Programing_CSharp_Skill.pdb
