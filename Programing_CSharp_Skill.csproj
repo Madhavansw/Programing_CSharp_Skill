@@ -43,8 +43,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CountinCharacterFromWord.cs" />
     <Compile Include="ItemCounter.cs" />
     <Compile Include="SentenceToWord.cs" />
+    <Compile Include="StringExtension.cs" />
     <Compile Include="StringUtilities.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

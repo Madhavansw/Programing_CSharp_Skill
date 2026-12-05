@@ -88,9 +88,14 @@ namespace ConsoleApp1
 
             //Console.WriteLine(obj1 == obj2); // True
             //Console.WriteLine(obj2 == obj3); // True
-          var _res = StringUtilities.MakeReverseWithoutSpacesAndCommas("Hello, World! This is a test string.");
-            Console.WriteLine(_res); // Output: gnirtstsetasihtdlroWolleH
+            //var _res = StringUtilities.MakeReverseWithoutSpacesAndCommas("Hello, World! This is a test string.");
+            //Console.WriteLine(_res); // Output: gnirtstsetasihtdlroWolleH
+            int[] numbers = { 25, 7, 98, -4, 56 };
 
+            var (min, max) = numbers.FindBigNumber();
+
+            Console.WriteLine($"Min: {min}");   // Min: -4
+            Console.WriteLine($"Max: {max}");   // Max: 98
 
             Console.ReadLine();
 
