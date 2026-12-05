@@ -10,6 +10,7 @@ namespace Programing_CSharp_Skill
     {
         public static (int min,int max)FindBigNumber(this int[] numbers)
         {
+
             if (numbers == null || numbers.Length == 0)
             {
                 throw new ArgumentException("Array must not be null or empty.", nameof(numbers));
