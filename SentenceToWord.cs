@@ -22,7 +22,8 @@ namespace Programing_CSharp_Skill
             var _res =string.IsNullOrWhiteSpace(sentence)
                 ? Array.Empty<string>()
                 : sentence
-                    .Split(Separators, StringSplitOptions.RemoveEmptyEntries)
+                    .Split(Separators,
+                    StringSplitOptions.RemoveEmptyEntries)
                     .Reverse()
                     .ToArray();
             return _res;
