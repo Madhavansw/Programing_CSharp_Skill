@@ -78,16 +78,20 @@ namespace ConsoleApp1
 
 
             //Console.WriteLine(ignoreCase["apple"]); // 3, lookup also ignores case
-            var  obj1 = SingletonPattern.Instance;
+            //var  obj1 = SingletonPattern.Instance;
 
-            var  obj2 = SingletonPattern.Instance;
+            //var  obj2 = SingletonPattern.Instance;
 
-            var  obj3 = SingletonPattern.Instance;
+            //var  obj3 = SingletonPattern.Instance;
 
-            obj1.ShowMessage();
+            //obj1.ShowMessage();
 
-            Console.WriteLine(obj1 == obj2); // True
-            Console.WriteLine(obj2 == obj3); // True
+            //Console.WriteLine(obj1 == obj2); // True
+            //Console.WriteLine(obj2 == obj3); // True
+          var _res = StringUtilities.MakeReverseWithoutSpacesAndCommas("Hello, World! This is a test string.");
+            Console.WriteLine(_res); // Output: gnirtstsetasihtdlroWolleH
+
+
             Console.ReadLine();
 
         }

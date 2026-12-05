@@ -5,8 +5,6 @@ VisualStudioVersion = 17.14.36221.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Programing_CSharp_Skill", "Programing_CSharp_Skill.csproj", "{ABB2A24F-C7F1-43F3-B882-2B1F347A993A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolidPrinciple_Programing", "..\SolidPrinciple_Programing\SolidPrinciple_Programing.csproj", "{8DF2E72B-CF20-4C01-A79A-148D56900B98}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,10 +15,6 @@ Global
 		{ABB2A24F-C7F1-43F3-B882-2B1F347A993A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ABB2A24F-C7F1-43F3-B882-2B1F347A993A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ABB2A24F-C7F1-43F3-B882-2B1F347A993A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8DF2E72B-CF20-4C01-A79A-148D56900B98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8DF2E72B-CF20-4C01-A79A-148D56900B98}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8DF2E72B-CF20-4C01-A79A-148D56900B98}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8DF2E72B-CF20-4C01-A79A-148D56900B98}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
