@@ -88,8 +88,8 @@ namespace ConsoleApp1
 
             //Console.WriteLine(obj1 == obj2); // True
             //Console.WriteLine(obj2 == obj3); // True
-          var _res = StringUtilities.MakeReverseWithoutSpacesAndCommas("Hello, World! This is a test string.");
-            Console.WriteLine(_res); // Output: gnirtstsetasihtdlroWolleH
+          //var _res = StringUtilities.MakeReverseWithoutSpacesAndCommas("Hello, World! This is a test string.");
+            //Console.WriteLine(_res); // Output: gnirtstsetasihtdlroWolleH
 
 
             Console.ReadLine();

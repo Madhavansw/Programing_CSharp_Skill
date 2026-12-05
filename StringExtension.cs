@@ -24,5 +24,34 @@ namespace Programing_CSharp_Skill
 
 
         }
+
+        public static string[] GetWordsInReverseOrderWithOutLinq(this string sentence)
+        {
+            if (string.IsNullOrWhiteSpace(sentence))
+            {
+                return Array.Empty<string>();
+            }
+
+            var words = new List<string>();
+            int end = -1; // last index of the current word, or -1 if not in a word
+
+            // Go to -1 so the first word in the sentence is added too.
+            for (int i = sentence.Length - 1; i >= -1; i--)
+            {
+                bool isSeparator = i < 0 || Array.IndexOf(_separator, sentence[i]) >= 0;
+
+                if (!isSeparator)
+                {
+                    if (end < 0) end = i;
+                }
+                else if (end >= 0)
+                {
+                    words.Add(sentence.Substring(i + 1, end - i));
+                    end = -1;
+                }
+            }
+
+            return words.ToArray();
+        }
     }
 }
