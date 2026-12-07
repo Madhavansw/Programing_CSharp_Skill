@@ -44,8 +44,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AssistantDirector.cs" />
+    <Compile Include="Dependency_Inversion_Principle\Director.cs" />
     <Compile Include="Director.cs" />
     <Compile Include="ICameraMan.cs" />
+    <Compile Include="Interface_Segregation_Principle\IDirector.cs" />
     <Compile Include="Liskov_Substitution_Principle\Director.cs" />
     <Compile Include="Open_Closed_Principle\Director.cs" />
     <Compile Include="Producer.cs" />

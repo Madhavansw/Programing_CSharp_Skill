@@ -97,22 +97,22 @@ namespace SolidPrinciple_Programing.Open_Closed_Principle
     /// This is main method to demonstrate the Open Closed Principle using runtime polymorphism.
     /// </summary>
 
-    class Program
-    {
-        static void Main()
-        {
-            Director director = new Director();
+    //class Program
+    //{
+    //    static void Main()
+    //    {
+    //        Director director = new Director();
 
-            // Existing functionality
-            director.DirectMovie();
+    //        // Existing functionality
+    //        director.DirectMovie();
 
-            SkillExecutor executor = new SkillExecutor();
+    //        SkillExecutor executor = new SkillExecutor();
 
-            // Additional functionality
-            executor.Execute(new ProducerSkill());
-            executor.Execute(new ScriptWriterSkill());
-        }
-    }
+    //        // Additional functionality
+    //        executor.Execute(new ProducerSkill());
+    //        executor.Execute(new ScriptWriterSkill());
+    //    }
+    //}
 
 
 }
