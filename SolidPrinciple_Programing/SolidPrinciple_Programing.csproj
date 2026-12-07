@@ -46,6 +46,7 @@
     <Compile Include="AssistantDirector.cs" />
     <Compile Include="Director.cs" />
     <Compile Include="ICameraMan.cs" />
+    <Compile Include="Open_Closed_Principle\Director.cs" />
     <Compile Include="Producer.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
