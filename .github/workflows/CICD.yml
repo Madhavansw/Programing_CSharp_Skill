@@ -3,10 +3,12 @@ name: CI/CD
 
 on:
   push:
-    branches: [ main, 'feature/**' ]
+    branches:
+      - 'feature/**'
 
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
 
 permissions:
   contents: read
