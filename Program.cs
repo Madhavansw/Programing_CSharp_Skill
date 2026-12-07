@@ -10,9 +10,11 @@ namespace ConsoleApp1
     using System.Text;
     using System.Threading.Tasks;
 
-
     public class Program
     {
+
+
+
         static void Main(string[] args)
         {
             //PrintRectangle();
@@ -90,12 +92,15 @@ namespace ConsoleApp1
             //Console.WriteLine(obj2 == obj3); // True
             //var _res = StringUtilities.MakeReverseWithoutSpacesAndCommas("Hello, World! This is a test string.");
             //Console.WriteLine(_res); // Output: gnirtstsetasihtdlroWolleH
-            int[] numbers = { 25, 7, 98, -4, 56 };
+            //int[] numbers = { 25, 7, 98, -4, 56 };
 
-            var (min, max) = numbers.FindBigNumber();
+            //var (min, max) = numbers.FindBigNumber();
 
-            Console.WriteLine($"Min: {min}");   // Min: -4
-            Console.WriteLine($"Max: {max}");   // Max: 98
+            //Console.WriteLine($"Min: {min}");   // Min: -4
+            //Console.WriteLine($"Max: {max}");   // Max: 98
+
+            Console.WriteLine(string.Join(" ", "abc".FindAllSubstrings()));
+            // a ab abc b bc c
 
             Console.ReadLine();
 
