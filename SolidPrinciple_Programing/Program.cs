@@ -11,22 +11,22 @@ namespace SolidPrinciple_Programing
     /// Open_clode_Principle: Software entities (classes, modules, functions, etc.) should be open for extension but closed for modification.
     /// </summary>
 
-    //class Program
-    //{
-    //    static void Main()
-    //    {
-    //        Director director = new Director();
+    class Program
+    {
+        static void Main()
+        {
+            Director director = new Director();
 
-    //        // Existing functionality
-    //        director.DirectMovie();
+            // Existing functionality
+            director.DirectMovie();
 
-    //        SkillExecutor executor = new SkillExecutor();
+            SkillExecutor executor = new SkillExecutor();
 
-    //        // Additional functionality
-    //        executor.Execute(new ProducerSkill());
-    //        executor.Execute(new ScriptWriterSkill());
-    //    }
-    //}
+            // Additional functionality
+            executor.Execute(new ProducerSkill());
+            executor.Execute(new ScriptWriterSkill());
+        }
+    }
 
 
     //internal class Program
