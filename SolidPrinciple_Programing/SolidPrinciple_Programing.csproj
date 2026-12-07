@@ -46,6 +46,7 @@
     <Compile Include="AssistantDirector.cs" />
     <Compile Include="Director.cs" />
     <Compile Include="ICameraMan.cs" />
+    <Compile Include="Liskov_Substitution_Principle\Director.cs" />
     <Compile Include="Open_Closed_Principle\Director.cs" />
     <Compile Include="Producer.cs" />
     <Compile Include="Program.cs" />
@@ -55,5 +56,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
