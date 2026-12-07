@@ -30,19 +30,19 @@ namespace SolidPrinciple_Programing.Liskov_Substitution_Principle
         }
     }
 
-    class Program
-    {
-        static void Main()
-        {
-            DirectService service = new DirectService();
+    //class Program
+    //{
+    //    static void Main()
+    //    {
+    //        DirectService service = new DirectService();
 
-            Director director = new Director();
-            AssistantDirector assistant = new AssistantDirector();
+    //        Director director = new Director();
+    //        AssistantDirector assistant = new AssistantDirector();
 
-            service.ExecuteDirectService(director);
-            service.ExecuteDirectService(assistant);
-        }
-    }
+    //        service.ExecuteDirectService(director);
+    //        service.ExecuteDirectService(assistant);
+    //    }
+    //}
 
 
 
