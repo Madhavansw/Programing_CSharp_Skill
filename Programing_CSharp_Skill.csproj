@@ -46,6 +46,7 @@
     <Compile Include="CountinCharacterFromWord.cs" />
     <Compile Include="FindingBigNumber.cs" />
     <Compile Include="ItemCounter.cs" />
+    <Compile Include="Reverse_string_Programing.cs" />
     <Compile Include="SentenceToWord.cs" />
     <Compile Include="StringExtension.cs" />
     <Compile Include="StringUtilities.cs" />

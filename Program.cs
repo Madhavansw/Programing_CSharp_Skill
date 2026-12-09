@@ -9,6 +9,7 @@ namespace ConsoleApp1
     using System.Linq;
     using System.Text;
     using System.Threading.Tasks;
+    using System.Xml.Schema;
 
     public class Program
     {
@@ -99,11 +100,55 @@ namespace ConsoleApp1
             //Console.WriteLine($"Min: {min}");   // Min: -4
             //Console.WriteLine($"Max: {max}");   // Max: 98
 
-            Console.WriteLine(string.Join(" ", "abc".FindAllSubstrings()));
-            // a ab abc b bc c
+            //Console.WriteLine(string.Join(" ", "abc".FindAllSubstrings()));
+            //// a ab abc b bc c
+            ///
+
+
+            //    string input = "ABC";
+            //var  _res = input.Substring(0,input.Length - 1);
+            //var _res_sm = input.SelectMany((ch, index) =>
+            //{
+            //    return $"{ch}+{index}";
+            //});
+            //var _res_list = _res_sm.ToList();
+
+
+            //    var result = GetPermutations(input);
+
+            //    foreach (var item in result)
+            //    {
+            //        Console.WriteLine(item);
+            //    }
+
+
+            //string[] _str = new string[] { "Mango", "Apple", "Orange", "PineApple" };
+            string input = "I am a Dotnet Developer";
+            //var words = input
+            //    .Split(' ')
+            //    .Select(x => x);
+
+            //var result = input.Split(' ').Reverse() ;
+            //var _res = string.Join(" ",result);
+
+            //Console.WriteLine(result);
+            string str = "Hello, World! This is a test string.";
+            ReverseWords<string>(str);
 
             Console.ReadLine();
 
+
+        }
+
+        private static void ReverseWords<T>(T source)
+        {
+            string str = "Hello, World! This is a test string.";
+            char[] _separator = new char[] { ' ', ',', '.', '!', '?' };
+            var _res = str.Split(_separator, StringSplitOptions.RemoveEmptyEntries)
+               .Select(word => new string(word.Reverse().ToArray()));
+
+            var _rev_str = string.Join(" ", _res);
+            Console.WriteLine(_rev_str); // Output: olleH dlroW sihT si a tset gnirts
         }
 
         public static void PrintRectangle(int? rows = 5, int? column = null)
@@ -366,7 +411,17 @@ namespace ConsoleApp1
                 .ToDictionary(g => g.Key, g => g.Count(), comparer);
         }
 
+       public  static IEnumerable<string> GetPermutations(string str)
+        {
+            if (str.Length == 1)
+                return new[] { str };
 
+            return str.SelectMany((ch, index) =>
+                GetPermutations(
+                    str.Remove(index, 1)
+                ).Select(permutation => ch + permutation)
+            );
+        }
 
 
 
