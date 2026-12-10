@@ -133,6 +133,16 @@ namespace ConsoleApp1
 
             //Console.WriteLine(result);
             string str = "Hello, World! This is a test string.";
+            //var _res = str
+            //    .ToList();
+            //var _res_arr = str
+            //    .ToArray();
+            //var _res_char_arr = str
+            //    .ToCharArray();
+            //var _sb = new StringBuilder();
+            //_sb
+            //    .Append(_res_arr)
+            //    .ToString();
             ReverseWords<string>(str);
 
             Console.ReadLine();
