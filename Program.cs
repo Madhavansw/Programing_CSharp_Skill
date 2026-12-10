@@ -143,12 +143,154 @@ namespace ConsoleApp1
             //_sb
             //    .Append(_res_arr)
             //    .ToString();
+            var _res_list = str
+                .Where(x => 
+                !char.IsWhiteSpace(x))
+                .ToList();
+            var _res_arr = str
+                .Where(x => !char.IsWhiteSpace(x))
+                .ToArray();
+
+
+            char[] _separator = new char[] { ' ', ',', '.', '!', '?' };
+
+            var _res_dic = str
+                .Where(c => !_separator.Contains(c))   // skip separators
+                .GroupBy(c => c)
+                .ToDictionary(g => g.Key, g => g.Count());
+
+
             ReverseWords<string>(str);
 
             Console.ReadLine();
 
 
         }
+      
+public static Queue<char> StringToQueue(string str)
+    {
+        if (string.IsNullOrEmpty(str)) return new Queue<char>();
+
+        var separators = new HashSet<char> { ' ', ',', '.', '!', '?' };
+
+        return new Queue<char>(str.Where(c => !separators.Contains(c)));
+    }
+
+    public static Stack<char> StringToStackWithLINQ(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return new Stack<char>();
+
+            var separators = new HashSet<char> { ' ', ',', '.', '!', '?' };
+
+            return new Stack<char>(str.Where(c => !separators.Contains(c)));
+        }
+        public static Stack<char> StringToStack(string str)
+        {
+            var stack = new Stack<char>();
+            if (string.IsNullOrEmpty(str)) return stack;
+
+            var separators = new HashSet<char> { ' ', ',', '.', '!', '?' };
+
+            foreach (char c in str)
+            {
+                if (!separators.Contains(c))
+                    stack.Push(c);
+            }
+
+            return stack;
+        }
+
+
+        public static List<char> StringToList(string str)
+        {
+            char[] _separator = new char[] { ' ', ',', '.', '!', '?' };
+           var _res_char_arr =  str
+                .Where(x => !_separator.Contains(x))
+                .ToList();
+            return _res_char_arr;
+
+
+
+        }
+        public static List<char> StringToListWithOutLinQ(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return new List<char>();
+
+            var separators = new HashSet<char> { ' ', ',', '.', '!', '?' };
+
+            var result = new List<char>(str.Length);   // preallocate capacity
+
+            foreach (char c in str)
+            {
+                if (!separators.Contains(c))
+                    result.Add(c);
+            }
+
+            return result;
+        }
+
+        public static char[] StringToArray(string str)
+        {
+            var _separator = new char[] { ',', ' ', '.', '?', '!' };
+            var _res_char_arr = str
+                .Where(x => !_separator.Contains(x))
+                .ToArray();
+            return _res_char_arr;
+        }
+        public static char[] StringToArrayWithOutLinQ(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return new char[0];
+
+            var separators = new HashSet<char> { ',', ' ', '.', '?', '!' };
+
+            var buffer = new char[str.Length];   // never needs more than the input length
+            int count = 0;
+
+            foreach (char c in str)
+            {
+                if (!separators.Contains(c))
+                    buffer[count++] = c;
+            }
+
+            // Trim the buffer to the actual number of characters kept
+            var result = new char[count];
+            Array.Copy(buffer, result, count);
+            return result;
+        }
+
+        public static Dictionary<char,int> StringToDictionary(string str)
+        {
+            var _separator = new char[] { ' ', ',', '.', '?', '!' };
+           var _res_dic = str.Where(x => !_separator.Contains(x))
+                .GroupBy(x => x)
+                .ToDictionary(x => x.Key, x => x.Count());
+            return _res_dic;
+
+        }
+
+        public static Dictionary<char, int> StringToDictionaryWithOutLinQ(string str, bool ignoreCase = false)
+        {
+            var separators = new HashSet<char> { ' ', ',', '.', '?', '!' };
+
+            var counts = new Dictionary<char, int>();
+            if (string.IsNullOrEmpty(str)) return counts;
+
+            foreach (char c in str)
+            {
+                if (separators.Contains(c)) continue;
+
+                char key = ignoreCase ? char.ToLowerInvariant(c) : c;
+
+                int current;
+                if (counts.TryGetValue(key, out current))
+                    counts[key] = current + 1;   // key exists: increase it
+                else
+                    counts[key] = 1;             // key is new: start at 1
+            }
+
+            return counts;
+        }
+
 
         private static void ReverseWords<T>(T source)
         {
