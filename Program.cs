@@ -123,7 +123,7 @@ namespace ConsoleApp1
 
 
             //string[] _str = new string[] { "Mango", "Apple", "Orange", "PineApple" };
-            string input = "I am a Dotnet Developer";
+            //string input = "I am a Dotnet Developer";
             //var words = input
             //    .Split(' ')
             //    .Select(x => x);
@@ -143,6 +143,29 @@ namespace ConsoleApp1
             //_sb
             //    .Append(_res_arr)
             //    .ToString();
+
+
+            //var ages = new Dictionary<string, int[]>();
+            //var ages2 = new Dictionary<string, int[]>
+            //            {
+            //                { "Ravi", new int []{40 } },
+            //                { "Priya", new int[]{30 } }
+            //            };
+            //var _dic_list = ages2.SelectMany(kp => kp.Value.Select(v => new KeyValuePair<string,int>(kp.Key,v)));
+
+            //var ages3 = new Dictionary<string, List<int>>
+            //        {
+            //            { "Ravi", new List<int> { 20 } },
+            //            { "Priya", new List<int> { 30 } }
+            //        };
+
+            var ages2 = new Dictionary<string, int[]>
+        {
+            { "Ravi",  new int[] { 40 ,20,30} },
+            { "Priya", new int[] { 30 } }
+        };
+
+            
             var _res_list = str
                 .Where(x => 
                 !char.IsWhiteSpace(x))
