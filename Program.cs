@@ -159,31 +159,39 @@ namespace ConsoleApp1
             //            { "Priya", new List<int> { 30 } }
             //        };
 
-            var ages2 = new Dictionary<string, int[]>
-        {
-            { "Ravi",  new int[] { 40 ,20,30} },
-            { "Priya", new int[] { 30 } }
-        };
-
-            
-            var _res_list = str
-                .Where(x => 
-                !char.IsWhiteSpace(x))
-                .ToList();
-            var _res_arr = str
-                .Where(x => !char.IsWhiteSpace(x))
-                .ToArray();
+            //    var ages2 = new Dictionary<string, int[]>
+            //{
+            //    { "Ravi",  new int[] { 40 ,20,30} },
+            //    { "Priya", new int[] { 30 } }
+            //};
 
 
-            char[] _separator = new char[] { ' ', ',', '.', '!', '?' };
+            //    var _res_list = str
+            //        .Where(x => 
+            //        !char.IsWhiteSpace(x))
+            //        .ToList();
+            //    var _res_arr = str
+            //        .Where(x => !char.IsWhiteSpace(x))
+            //        .ToArray();
 
-            var _res_dic = str
-                .Where(c => !_separator.Contains(c))   // skip separators
-                .GroupBy(c => c)
-                .ToDictionary(g => g.Key, g => g.Count());
+
+            //    char[] _separator = new char[] { ' ', ',', '.', '!', '?' };
+
+            //    var _res_dic = str
+            //        .Where(c => !_separator.Contains(c))   // skip separators
+            //        .GroupBy(c => c)
+            //        .ToDictionary(g => g.Key, g => g.Count());
 
 
-            ReverseWords<string>(str);
+            //ReverseWords<string>(str);
+
+            // Calling
+            int x = 10;
+            int y = 20;
+
+            SwapWithTemp(ref x, ref y);
+            Console.WriteLine($"after swapping x: {x} y:{y}");
+
 
             Console.ReadLine();
 
@@ -199,7 +207,16 @@ public static Queue<char> StringToQueue(string str)
         return new Queue<char>(str.Where(c => !separators.Contains(c)));
     }
 
-    public static Stack<char> StringToStackWithLINQ(string str)
+        public static void SwapWithTemp(ref int a, ref int b)
+        {
+            int temp = a;
+            a = b;
+            b = temp;
+        }
+
+       
+
+        public static Stack<char> StringToStackWithLINQ(string str)
         {
             if (string.IsNullOrEmpty(str)) return new Stack<char>();
 
