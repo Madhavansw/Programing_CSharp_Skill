@@ -186,11 +186,18 @@ namespace ConsoleApp1
             //ReverseWords<string>(str);
 
             // Calling
-            int x = 10;
-            int y = 20;
+            //int x = 10;
+            //int y = 20;
 
-            SwapWithTemp(ref x, ref y);
-            Console.WriteLine($"after swapping x: {x} y:{y}");
+            //SwapWithTemp(ref x, ref y);
+            //Console.WriteLine($"after swapping x: {x} y:{y}");
+            int[] numbers = { 10, 20, 30, 40, 50 };
+
+            Console.WriteLine(string.Join(", ", numbers));
+
+            SwapArrayElements<int>(numbers, 0, 4);
+
+            Console.WriteLine(string.Join(", ", numbers));
 
 
             Console.ReadLine();
@@ -200,7 +207,8 @@ namespace ConsoleApp1
       
 public static Queue<char> StringToQueue(string str)
     {
-        if (string.IsNullOrEmpty(str)) return new Queue<char>();
+        if (string.IsNullOrEmpty(str))
+                return new Queue<char>();
 
         var separators = new HashSet<char> { ' ', ',', '.', '!', '?' };
 
@@ -214,7 +222,40 @@ public static Queue<char> StringToQueue(string str)
             b = temp;
         }
 
-       
+
+        public static void SwapArrElements(int[] array, int firstIndex, int secondIndex)
+        {
+            if (array == null)
+                throw new ArgumentNullException(nameof(array));
+
+            if (firstIndex < 0 || firstIndex >= array.Length)
+                throw new ArgumentOutOfRangeException(nameof(firstIndex));
+
+            if (secondIndex < 0 || secondIndex >= array.Length)
+                throw new ArgumentOutOfRangeException(nameof(secondIndex));
+
+            int temp = array[firstIndex];
+            array[firstIndex] = array[secondIndex];
+            array[secondIndex] = temp;
+        }
+
+
+
+        public static void SwapArrayElements<T>(T[] array, int index1, int index2)
+        {
+            if (array == null)
+                throw new ArgumentNullException(nameof(array));
+
+            if (index1 < 0 || index1 >= array.Length ||
+                index2 < 0 || index2 >= array.Length)
+                throw new ArgumentOutOfRangeException("Invalid array index.");
+
+            T temp = array[index1];
+            array[index1] = array[index2];
+            array[index2] = temp;
+        }
+
+
 
         public static Stack<char> StringToStackWithLINQ(string str)
         {
