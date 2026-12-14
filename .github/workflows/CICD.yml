@@ -1,16 +1,17 @@
 ﻿
-name: ConsoleApplications-CICD
+name: Applications-CICD
 
 on:
   push:
     branches:
       - main
-      - release/*
+      - 'release/*'
       - integrate
-      - hotfix/*
+      - 'hotfix/*'
     paths:
       - 'Programing_CSharp_Skill.sln'
-      - 'SolidPrinciple_Programing.sln'
+      - 'SolidPrinciple_Programing/SolidPrinciple_Programing.sln'
+      - 'SolidPrinciple_Programing/**'
       - '**/*.cs'
       - '**/*.csproj'
       - '**/packages.config'
@@ -19,13 +20,14 @@ on:
   pull_request:
     branches:
       - main
-      - release/*
+      - 'release/*'
       - integrate
-      - feature/*
-      - hotfix/*
+      - 'feature/*'
+      - 'hotfix/*'
     paths:
       - 'Programing_CSharp_Skill.sln'
-      - 'SolidPrinciple_Programing.sln'
+      - 'SolidPrinciple_Programing/SolidPrinciple_Programing.sln'
+      - 'SolidPrinciple_Programing/**'
       - '**/*.cs'
       - '**/*.csproj'
       - '**/packages.config'
@@ -42,6 +44,7 @@ jobs:
   # ==========================================
 
   build:
+    name: Build Console Applications
 
     if: |
       github.event_name == 'pull_request' ||
@@ -50,7 +53,8 @@ jobs:
         (
           github.ref_name == 'main' ||
           github.ref_name == 'integrate' ||
-          startsWith(github.ref, 'refs/heads/release/')
+          startsWith(github.ref, 'refs/heads/release/') ||
+          startsWith(github.ref, 'refs/heads/hotfix/')
         )
       )
 
@@ -61,24 +65,75 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      - name: Display repository paths
+        shell: pwsh
+        run: |
+          Write-Host "Repository Root: $env:GITHUB_WORKSPACE"
+
+          Write-Host "First Solution:"
+          Write-Host "$env:GITHUB_WORKSPACE/Programing_CSharp_Skill.sln"
+
+          Write-Host "Second Solution:"
+          Write-Host "$env:GITHUB_WORKSPACE/SolidPrinciple_Programing/SolidPrinciple_Programing.sln"
+
+          Write-Host "Repository Files:"
+          Get-ChildItem -Path $env:GITHUB_WORKSPACE -Recurse -Filter *.sln |
+            Select-Object -ExpandProperty FullName
+
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      # ======================================
+      # NUGET RESTORE
+      # ======================================
+
       - name: Restore NuGet - Programing_CSharp_Skill
-        run: nuget restore Programing_CSharp_Skill.sln
+        shell: pwsh
+        run: |
+          $solution = Join-Path $env:GITHUB_WORKSPACE "Programing_CSharp_Skill.sln"
+
+          if (!(Test-Path $solution)) {
+            throw "Solution not found: $solution"
+          }
+
+          nuget restore $solution -NonInteractive
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "NuGet restore failed for Programing_CSharp_Skill"
+          }
 
       - name: Restore NuGet - SolidPrinciple_Programing
-        run: nuget restore SolidPrinciple_Programing.sln
+        shell: pwsh
+        run: |
+          $solution = Join-Path $env:GITHUB_WORKSPACE "SolidPrinciple_Programing/SolidPrinciple_Programing.sln"
 
-      # Build first console application
+          if (!(Test-Path $solution)) {
+            throw "Solution not found: $solution"
+          }
+
+          nuget restore $solution -NonInteractive
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "NuGet restore failed for SolidPrinciple_Programing"
+          }
+
+      # ======================================
+      # BUILD FIRST APPLICATION
+      # ======================================
+
       - name: Build Programing_CSharp_Skill
         shell: pwsh
         run: |
-          $outDir = Join-Path $env:GITHUB_WORKSPACE "publish\Programing_CSharp_Skill"
+          $solution = Join-Path $env:GITHUB_WORKSPACE "Programing_CSharp_Skill.sln"
 
-          New-Item -ItemType Directory -Force -Path $outDir
+          $outDir = Join-Path $env:GITHUB_WORKSPACE "publish/Programing_CSharp_Skill"
 
-          msbuild Programing_CSharp_Skill.sln `
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          msbuild $solution `
             /m `
             /p:Configuration=Release `
             /p:TargetFrameworkVersion=v4.8 `
@@ -88,15 +143,20 @@ jobs:
             throw "Programing_CSharp_Skill build failed"
           }
 
-      # Build second console application
+      # ======================================
+      # BUILD SECOND APPLICATION
+      # ======================================
+
       - name: Build SolidPrinciple_Programing
         shell: pwsh
         run: |
-          $outDir = Join-Path $env:GITHUB_WORKSPACE "publish\SolidPrinciple_Programing"
+          $solution = Join-Path $env:GITHUB_WORKSPACE "SolidPrinciple_Programing/SolidPrinciple_Programing.sln"
 
-          New-Item -ItemType Directory -Force -Path $outDir
+          $outDir = Join-Path $env:GITHUB_WORKSPACE "publish/SolidPrinciple_Programing"
 
-          msbuild SolidPrinciple_Programing.sln `
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          msbuild $solution `
             /m `
             /p:Configuration=Release `
             /p:TargetFrameworkVersion=v4.8 `
@@ -106,7 +166,22 @@ jobs:
             throw "SolidPrinciple_Programing build failed"
           }
 
-      # Upload both application outputs
+      # ======================================
+      # UPLOAD BUILD ARTIFACT
+      # ======================================
+
+      - name: Check build outputs
+        shell: pwsh
+        run: |
+          $publish = Join-Path $env:GITHUB_WORKSPACE "publish"
+
+          Get-ChildItem -Path $publish -Recurse -File |
+            Select-Object -ExpandProperty FullName
+
+          if (!(Get-ChildItem -Path $publish -Recurse -Filter *.exe)) {
+            throw "No EXE files found in build output."
+          }
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -120,12 +195,12 @@ jobs:
   # ==========================================
 
   dev-deploy:
-
+    name: Deploy to DEV
     needs: build
 
     if: |
-      github.ref_name == 'integrate' &&
-      github.event_name == 'push'
+      github.event_name == 'push' &&
+      github.ref_name == 'integrate'
 
     runs-on: [self-hosted, windows, dev]
 
@@ -148,23 +223,25 @@ jobs:
             throw "DEV DEPLOY_PATH is missing"
           }
 
-          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH
+          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH | Out-Null
 
           Copy-Item "./publish/*" `
             -Destination $env:DEPLOY_PATH `
             -Recurse -Force
+
+          Write-Host "DEV deployment completed."
 
   # ==========================================
   # SIT - release/* branch
   # ==========================================
 
   sit-deploy:
-
+    name: Deploy to SIT
     needs: build
 
     if: |
-      startsWith(github.ref, 'refs/heads/release/') &&
-      github.event_name == 'push'
+      github.event_name == 'push' &&
+      startsWith(github.ref, 'refs/heads/release/')
 
     runs-on: [self-hosted, windows, sit]
 
@@ -187,23 +264,25 @@ jobs:
             throw "SIT DEPLOY_PATH is missing"
           }
 
-          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH
+          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH | Out-Null
 
           Copy-Item "./publish/*" `
             -Destination $env:DEPLOY_PATH `
             -Recurse -Force
+
+          Write-Host "SIT deployment completed."
 
   # ==========================================
   # UAT - after SIT deployment
   # ==========================================
 
   uat-deploy:
-
+    name: Deploy to UAT
     needs: sit-deploy
 
     if: |
-      startsWith(github.ref, 'refs/heads/release/') &&
-      github.event_name == 'push'
+      github.event_name == 'push' &&
+      startsWith(github.ref, 'refs/heads/release/')
 
     runs-on: [self-hosted, windows, uat]
 
@@ -226,25 +305,28 @@ jobs:
             throw "UAT DEPLOY_PATH is missing"
           }
 
-          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH
+          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH | Out-Null
 
           Copy-Item "./publish/*" `
             -Destination $env:DEPLOY_PATH `
             -Recurse -Force
+
+          Write-Host "UAT deployment completed."
 
   # ==========================================
   # PROD - main branch
   # ==========================================
 
   prod-deploy:
-
+    name: Deploy to PROD - ${{ matrix.region }}
     needs: build
 
     if: |
-      github.ref_name == 'main' &&
-      github.event_name == 'push'
+      github.event_name == 'push' &&
+      github.ref_name == 'main'
 
     strategy:
+      fail-fast: false
       matrix:
         include:
           - region: eus2
@@ -274,8 +356,10 @@ jobs:
 
           $destination = Join-Path $env:DEPLOY_ROOT $env:REGION
 
-          New-Item -ItemType Directory -Force -Path $destination
+          New-Item -ItemType Directory -Force -Path $destination | Out-Null
 
           Copy-Item "./publish/*" `
             -Destination $destination `
             -Recurse -Force
+
+          Write-Host "Production deployment completed: $destination"
