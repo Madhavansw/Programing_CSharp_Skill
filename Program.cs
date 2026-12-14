@@ -4,6 +4,7 @@ namespace ConsoleApp1
 {
     using Programing_CSharp_Skill;
     using System;
+    using System.Collections;
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
@@ -211,8 +212,18 @@ namespace ConsoleApp1
 
             //Console.WriteLine(_list_str);
 
-           string str = "Welcome to CSharp programing";
-            
+            //string str = "Welcome to CSharp programing";
+            var list = new List<string> { "Hello, world!", "Welcome" };
+            var arrayList = new ArrayList { "CSharp programing", 10, 20 };
+            var dict = new Dictionary<int, string> { { 1, "New Delhi" }, { 2, "Mumbai" } };
+            int[] array = { 10, 20, 30 };
+
+            ToWords(list, x => x);
+            ToWords(array, x => x);
+            ToWords(dict, x => x);
+            ToWords(arrayList, x => x);
+
+
 
 
 
@@ -221,6 +232,41 @@ namespace ConsoleApp1
 
 
         }
+
+  
+
+    
+        public static TResult[] ToWords<TInput, TResult>(TInput input, Func<string, TResult> convert)
+        {
+            var separators = new[] { ' ', ',', '.', '!', '?', ';', ':', '\t', '\r', '\n' };
+            string text;
+
+            switch (input)
+            {
+                case string s:
+                    text = s;
+                    break;
+
+                case IDictionary d:
+                    text = string.Join(" ", d.Values.Cast<object>());
+                    break;
+
+                case IEnumerable e:
+                    text = string.Join(" ", e.Cast<object>());
+                    break;
+
+                default:
+                    text = input?.ToString();
+                    break;
+            }
+
+            return string.IsNullOrWhiteSpace(text)
+                ? Array.Empty<TResult>()
+                : text.Split(separators, StringSplitOptions.RemoveEmptyEntries)
+                      .Select(convert)
+                      .ToArray();
+        }
+
 
 
         public static Dictionary<char, int> CountCharacters(string str)
