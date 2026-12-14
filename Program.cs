@@ -132,7 +132,7 @@ namespace ConsoleApp1
             //var _res = string.Join(" ",result);
 
             //Console.WriteLine(result);
-            string str = "Hello, World! This is a test string.";
+            //string str = "Hello, World! This is a test string.";
             //var _res = str
             //    .ToList();
             //var _res_arr = str
@@ -191,21 +191,52 @@ namespace ConsoleApp1
 
             //SwapWithTemp(ref x, ref y);
             //Console.WriteLine($"after swapping x: {x} y:{y}");
-            int[] numbers = { 10, 20, 30, 40, 50 };
+            //int[] numbers = { 10, 20, 30, 40, 50 };
 
-            Console.WriteLine(string.Join(", ", numbers));
+            //Console.WriteLine(string.Join(", ", numbers));
 
-            SwapArrayElements<int>(numbers, 0, 4);
+            //SwapArrayElements<int>(numbers, 0, 4);
 
-            Console.WriteLine(string.Join(", ", numbers));
+            //Console.WriteLine(string.Join(", ", numbers));
+
+            //string str = "Welcome to CSharp programing";
+            //var _list = str
+            //    .Where(x => x != ' ')
+            //    .ToList();
+            //var _list_str = string.Join("", _list);
+            //var _str_con = new string(_list.ToArray());
+            //var _str_con_func = string.Concat(_list);
+
+
+
+            //Console.WriteLine(_list_str);
+
+           string str = "Welcome to CSharp programing";
+            
+
+
 
 
             Console.ReadLine();
 
 
         }
-      
-public static Queue<char> StringToQueue(string str)
+
+
+        public static Dictionary<char, int> CountCharacters(string str)
+        {
+            if (string.IsNullOrWhiteSpace(str))
+            {
+                return new Dictionary<char, int>();
+            }
+
+            return str
+                .Where(c => !char.IsWhiteSpace(c))
+                .GroupBy( x => char.ToLowerInvariant(x))
+                .ToDictionary(g => g.Key, g => g.Count());
+        }
+
+        public static Queue<char> StringToQueue(string str)
     {
         if (string.IsNullOrEmpty(str))
                 return new Queue<char>();
