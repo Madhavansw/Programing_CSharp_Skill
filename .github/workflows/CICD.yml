@@ -1,43 +1,281 @@
 ﻿
-name: CI/CD
+name: ConsoleApplications-CICD
 
 on:
   push:
     branches:
-      - 'feature/**'
+      - main
+      - release/*
+      - integrate
+      - hotfix/*
+    paths:
+      - 'Programing_CSharp_Skill.sln'
+      - 'SolidPrinciple_Programing.sln'
+      - '**/*.cs'
+      - '**/*.csproj'
+      - '**/packages.config'
+      - '**/*.config'
 
   pull_request:
     branches:
       - main
+      - release/*
+      - integrate
+      - feature/*
+      - hotfix/*
+    paths:
+      - 'Programing_CSharp_Skill.sln'
+      - 'SolidPrinciple_Programing.sln'
+      - '**/*.cs'
+      - '**/*.csproj'
+      - '**/packages.config'
+      - '**/*.config'
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
+
+  # ==========================================
+  # COMMON BUILD + PR VALIDATION
+  # ==========================================
+
   build:
-    name: Build
+
+    if: |
+      github.event_name == 'pull_request' ||
+      (
+        github.event_name == 'push' &&
+        (
+          github.ref_name == 'main' ||
+          github.ref_name == 'integrate' ||
+          startsWith(github.ref, 'refs/heads/release/')
+        )
+      )
+
     runs-on: windows-latest
 
     steps:
-      - name: Checkout Code
+
+      - name: Checkout source code
         uses: actions/checkout@v4
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Setup NuGet
-        uses: NuGet/setup-nuget@v2
+      - name: Restore NuGet - Programing_CSharp_Skill
+        run: nuget restore Programing_CSharp_Skill.sln
 
-      - name: Restore NuGet Packages
+      - name: Restore NuGet - SolidPrinciple_Programing
+        run: nuget restore SolidPrinciple_Programing.sln
+
+      # Build first console application
+      - name: Build Programing_CSharp_Skill
+        shell: pwsh
         run: |
-          nuget restore Programing_CSharp_Skill.sln
+          $outDir = Join-Path $env:GITHUB_WORKSPACE "publish\Programing_CSharp_Skill"
+
+          New-Item -ItemType Directory -Force -Path $outDir
+
+          msbuild Programing_CSharp_Skill.sln `
+            /m `
+            /p:Configuration=Release `
+            /p:TargetFrameworkVersion=v4.8 `
+            "/p:OutDir=$outDir\"
+
           if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
+            throw "Programing_CSharp_Skill build failed"
           }
 
-      - name: Build Solution
+      # Build second console application
+      - name: Build SolidPrinciple_Programing
+        shell: pwsh
         run: |
-          msbuild Programing_CSharp_Skill.sln /p:Configuration=Release /m /v:minimal
+          $outDir = Join-Path $env:GITHUB_WORKSPACE "publish\SolidPrinciple_Programing"
+
+          New-Item -ItemType Directory -Force -Path $outDir
+
+          msbuild SolidPrinciple_Programing.sln `
+            /m `
+            /p:Configuration=Release `
+            /p:TargetFrameworkVersion=v4.8 `
+            "/p:OutDir=$outDir\"
+
           if ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
+            throw "SolidPrinciple_Programing build failed"
           }
+
+      # Upload both application outputs
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ConsoleApplications
+          path: publish/
+          if-no-files-found: error
+          retention-days: 30
+
+  # ==========================================
+  # DEV - integrate branch
+  # ==========================================
+
+  dev-deploy:
+
+    needs: build
+
+    if: |
+      github.ref_name == 'integrate' &&
+      github.event_name == 'push'
+
+    runs-on: [self-hosted, windows, dev]
+
+    environment: dev
+
+    steps:
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ConsoleApplications
+          path: ./publish
+
+      - name: Deploy to DEV
+        shell: pwsh
+        env:
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          if (-not $env:DEPLOY_PATH) {
+            throw "DEV DEPLOY_PATH is missing"
+          }
+
+          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH
+
+          Copy-Item "./publish/*" `
+            -Destination $env:DEPLOY_PATH `
+            -Recurse -Force
+
+  # ==========================================
+  # SIT - release/* branch
+  # ==========================================
+
+  sit-deploy:
+
+    needs: build
+
+    if: |
+      startsWith(github.ref, 'refs/heads/release/') &&
+      github.event_name == 'push'
+
+    runs-on: [self-hosted, windows, sit]
+
+    environment: sit
+
+    steps:
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ConsoleApplications
+          path: ./publish
+
+      - name: Deploy to SIT
+        shell: pwsh
+        env:
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          if (-not $env:DEPLOY_PATH) {
+            throw "SIT DEPLOY_PATH is missing"
+          }
+
+          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH
+
+          Copy-Item "./publish/*" `
+            -Destination $env:DEPLOY_PATH `
+            -Recurse -Force
+
+  # ==========================================
+  # UAT - after SIT deployment
+  # ==========================================
+
+  uat-deploy:
+
+    needs: sit-deploy
+
+    if: |
+      startsWith(github.ref, 'refs/heads/release/') &&
+      github.event_name == 'push'
+
+    runs-on: [self-hosted, windows, uat]
+
+    environment: uat
+
+    steps:
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ConsoleApplications
+          path: ./publish
+
+      - name: Deploy to UAT
+        shell: pwsh
+        env:
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          if (-not $env:DEPLOY_PATH) {
+            throw "UAT DEPLOY_PATH is missing"
+          }
+
+          New-Item -ItemType Directory -Force -Path $env:DEPLOY_PATH
+
+          Copy-Item "./publish/*" `
+            -Destination $env:DEPLOY_PATH `
+            -Recurse -Force
+
+  # ==========================================
+  # PROD - main branch
+  # ==========================================
+
+  prod-deploy:
+
+    needs: build
+
+    if: |
+      github.ref_name == 'main' &&
+      github.event_name == 'push'
+
+    strategy:
+      matrix:
+        include:
+          - region: eus2
+          - region: cus
+
+    runs-on: [self-hosted, windows, prod, "${{ matrix.region }}"]
+
+    environment: prod
+
+    steps:
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ConsoleApplications
+          path: ./publish
+
+      - name: Deploy to PROD
+        shell: pwsh
+        env:
+          DEPLOY_ROOT: ${{ vars.DEPLOY_ROOT }}
+          REGION: ${{ matrix.region }}
+        run: |
+          if (-not $env:DEPLOY_ROOT) {
+            throw "PROD DEPLOY_ROOT is missing"
+          }
+
+          $destination = Join-Path $env:DEPLOY_ROOT $env:REGION
+
+          New-Item -ItemType Directory -Force -Path $destination
+
+          Copy-Item "./publish/*" `
+            -Destination $destination `
+            -Recurse -Force
