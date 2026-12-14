@@ -1,5 +1,5 @@
 ﻿
-name: ConsoleApplications-CICD
+name: Applications-CICD
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
       - hotfix/*
     paths:
       - 'Programing_CSharp_Skill.sln'
-      - 'SolidPrinciple_Programing/SolidPrinciple_Programing.sln'
+      - 'Programing_CSharp_Skill\SolidPrinciple_Programing/SolidPrinciple_Programing.sln'
       - '**/*.cs'
       - '**/*.csproj'
       - '**/packages.config'
@@ -25,7 +25,7 @@ on:
       - hotfix/*
     paths:
       - 'Programing_CSharp_Skill.sln'
-      - 'SolidPrinciple_Programing/SolidPrinciple_Programing.sln'
+      - 'Programing_CSharp_Skill\SolidPrinciple_Programing/SolidPrinciple_Programing.sln'
       - '**/*.cs'
       - '**/*.csproj'
       - '**/packages.config'
