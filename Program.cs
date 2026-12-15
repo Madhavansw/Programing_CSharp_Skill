@@ -208,23 +208,24 @@ namespace ConsoleApp1
             //var _str_con = new string(_list.ToArray());
             //var _str_con_func = string.Concat(_list);
             ///
-       ///<summary
-       ///This is dummy checking for   CICD pipe line!
-       ///</summay>
+            ///<summary
+            ///This is dummy checking for   CICD pipe line!
+            ///</summay>
 
 
             //Console.WriteLine(_list_str);
 
             //string str = "Welcome to CSharp programing";
-            var list = new List<string> { "Hello, world!", "Welcome" };
-            var arrayList = new ArrayList { "CSharp programing", 10, 20 };
-            var dict = new Dictionary<int, string> { { 1, "New Delhi" }, { 2, "Mumbai" } };
-            int[] array = { 10, 20, 30 };
+            //var list = new List<string> { "Hello, world!", "Welcome" };
+            //var arrayList = new ArrayList { "CSharp programing", 10, 20 };
+            //var dict = new Dictionary<int, string> { { 1, "New Delhi" }, { 2, "Mumbai" } };
+            //int[] array = { 10, 20, 30 };
 
-            ToWords(list, x => x);
-            ToWords(array, x => x);
-            ToWords(dict, x => x);
-            ToWords(arrayList, x => x);
+            //ToWords(list, x => x);
+            //ToWords(array, x => x);
+            //ToWords(dict, x => x);
+            //ToWords(arrayList, x => x);
+            Recursive(5);
 
 
 
@@ -236,7 +237,14 @@ namespace ConsoleApp1
 
         }
 
-  
+       public static void Recursive(int n)
+        {
+             if(n == 0) 
+              return;
+            n--;
+            Console.WriteLine($"Item: {n}");
+            Recursive(n);
+        }
 
     
         public static TResult[] ToWords<TInput, TResult>(TInput input, Func<string, TResult> convert)
