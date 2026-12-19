@@ -225,8 +225,12 @@ namespace ConsoleApp1
             //ToWords(array, x => x);
             //ToWords(dict, x => x);
             //ToWords(arrayList, x => x);
-            Recursive(5);
+            //Recursive(5);
+            //var result =   PermutativeToNumber(5);
+            //   Console.WriteLine(result);
 
+            //PrintCountdown(0);
+            PrintCountUp(10);
 
 
 
@@ -234,6 +238,78 @@ namespace ConsoleApp1
 
             Console.ReadLine();
 
+
+        }
+
+        public static void PrintCountUp(int x)
+        {
+            try
+            {
+                if (x <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(x),x,"value should be greater than x");
+                }
+                for (int i = 1; i <= x; i++)
+                {
+                    Console.WriteLine($"item : {i}");
+                }
+
+            }
+            catch(ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            
+        }
+
+
+
+
+
+        public static void PrintCountdown(int x)
+        {
+            try
+            {
+                if (x <= 0)
+                    throw new ArgumentOutOfRangeException("Value must be greater than 0.");
+
+                for (int i = x; i > 0; i--)
+                {
+                    Console.WriteLine($"item: {i}");
+                }
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine($"Invalid input: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected error: {ex.Message}");
+            }
+        }
+
+
+        public static int PermutativeToNumber(int n)
+        {
+            //if (n == 0 || n == 1)
+            //    return 1;
+            //return n * PermutativeToNumber(n -1);
+
+            //int perm = 1;
+            //for(int i = n; i >=1; i--)
+            //{
+            //    perm = perm * i;
+            //}
+            //return perm;
+            var r = 1;
+
+            return r = r * PermutativeToNumber(n - 1);
+            
+          
 
         }
 
