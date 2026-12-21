@@ -8,6 +8,7 @@ namespace ConsoleApp1
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using System.Runtime.CompilerServices;
     using System.Text;
     using System.Threading.Tasks;
     using System.Xml.Schema;
@@ -225,15 +226,242 @@ namespace ConsoleApp1
             //ToWords(array, x => x);
             //ToWords(dict, x => x);
             //ToWords(arrayList, x => x);
-            Recursive(5);
+            //Recursive(5);
+            //var result =   PermutativeToNumber(5);
+            //   Console.WriteLine(result);
+
+            //PrintCountdown(0);
+            //PrintCountUp(10);
+            //       var result = FindOddNumber(7)
+            //? "This is an odd number."
+            //: "This is not an odd number.";
+
+            //       Console.WriteLine(result);
+            //var result = FindPrimeNumber(9) ? "This prime number" : "This isn't primeNumber";
+
+            //Console.WriteLine(result);
+            PrintEvenNumberRange(100);
+
+
+        Console.ReadLine();
+
+
+        }
+         
+
+
+        public static void PrintEvenNumberRange(int number)
+        {
+
+            for (int i = number; i > 0; i += 10)
+            {
+                Console.WriteLine($"Item:{i}");
+            }
+           
+
+        }
+
+        public static bool FindPrimeNumber(int? number = null)
+        {
+            try
+            {
+                // Validate null
+                bool isNotNull = number.HasValue
+                    ? true
+                    : throw new ArgumentNullException(nameof(number), "Number cannot be null.");
+
+                // Validate number greater than 1
+                bool isValidNumber = number.Value > 1
+                    ? true
+                    : throw new ArgumentException("Number should be greater than 1.");
+
+                // Check even number
+                bool isNotEven = number.Value % 2 != 0
+                    ? true
+                    : number.Value == 2
+                        ? true
+                        : throw new ArgumentException("Even numbers other than 2 are not prime.");
+
+                // Check prime number
+                bool isPrime = true;
+
+                for (int i = 3; i * i <= number.Value; i += 2)
+                {
+                    if (number.Value % i == 0)
+                    {
+                        isPrime = false;
+                        break;
+                    }
+                }
+
+                return isPrime;
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine($"Validation Error: {ex.Message}");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Validation Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected Error: {ex.Message}");
+            }
+            finally
+            {
+                Console.WriteLine("Number valiadation id done!");
+            }
+
+            return false;
+        }
+
+        public static bool FindOddNumber(int? number = null)
+        {
+            try
+            {
+                // Check whether the number is null
+                bool isNotNull = number.HasValue
+                    ? true
+                    : throw new ArgumentNullException(nameof(number), "Number should not be null.");
+
+                // Check whether the number is zero
+                bool isNotZero = number.Value != 0
+                    ? true
+                    : throw new ArgumentException("Number should not be zero.");
+
+                // Check whether the number is odd
+                bool isOddNumber = number.Value % 2 != 0;
+
+                return isNotNull && isNotZero && isOddNumber;
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine($"Validation Error: {ex.Message}");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Validation Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected Error: {ex.Message}");
+            }
+            finally
+            {
+                Console.WriteLine("Odd number validation completed!");
+            }
+
+            return false;
+        }
+        public static bool FindEvenNumber(int? number = null)
+        {
+            try
+            {
+                // Validate null
+                bool isNotNull = number.HasValue
+                    ? true
+                    : throw new ArgumentNullException(nameof(number), "Number cannot be null.");
+
+                // Validate zero
+                bool isNotZero = number.Value != 0
+                    ? true
+                    : throw new ArgumentException("Number should not be zero.");
+
+                // Check even number
+                bool isEven = number.Value % 2 == 0;
+
+                return isNotNull && isNotZero && isEven;
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine($"Validation Error: {ex.Message}");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Validation Error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected Error: {ex.Message}");
+            }
+            finally
+            {
+                Console.WriteLine("Even number validation completed.");
+            }
+
+            return false;
+        }
+        public static void PrintCountUp(int x)
+        {
+            try
+            {
+                
+                if (x <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(x),x,"value should be greater than x");
+                }
+                for (int i = 1; i <= x; i++)
+                {
+                    Console.WriteLine($"item : {i}");
+                }
+
+            }
+            catch(ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            
+        }
 
 
 
 
 
+        public static void PrintCountdown(int x)
+        {
+            try
+            {
+                if (x <= 0)
+                    throw new ArgumentOutOfRangeException("Value must be greater than 0.");
 
-            Console.ReadLine();
+                for (int i = x; i > 0; i--)
+                {
+                    Console.WriteLine($"item: {i}");
+                }
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine($"Invalid input: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected error: {ex.Message}");
+            }
+        }
 
+
+        public static int PermutativeToNumber(int n)
+        {
+            //if (n == 0 || n == 1)
+            //    return 1;
+            //return n * PermutativeToNumber(n -1);
+
+            //int perm = 1;
+            //for(int i = n; i >=1; i--)
+            //{
+            //    perm = perm * i;
+            //}
+            //return perm;
+            var r = 1;
+
+            return r = r * PermutativeToNumber(n - 1);
+            
+          
 
         }
 
