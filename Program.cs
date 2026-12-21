@@ -240,14 +240,28 @@ namespace ConsoleApp1
             //var result = FindPrimeNumber(9) ? "This prime number" : "This isn't primeNumber";
 
             //Console.WriteLine(result);
-            PrintEvenNumberRange(100);
+            //PrintEvenNumberRange(100);
+            PrintUpDown(100);
 
 
         Console.ReadLine();
 
 
         }
-         
+
+        public static void PrintUpDown(int number)
+        {
+            Console.WriteLine($"This is Increment!");
+            for (int i = 1; i < number; i += 2)
+            {
+                Console.WriteLine($"item: {i}");
+            }
+            Console.WriteLine("This is Decrement!");
+            for(int i = number; i > 0;i -= 2)
+            {
+                Console.WriteLine($"Item: {i}");
+            }
+        }
 
 
         public static void PrintEvenNumberRange(int number)
