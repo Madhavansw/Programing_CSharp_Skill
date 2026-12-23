@@ -249,6 +249,43 @@ namespace ConsoleApp1
 
         }
 
+        public static void PrintNumbersDown(int? number = null)
+        {
+            try
+            {
+                // Validate null
+                if (!number.HasValue)
+                {
+                    throw new ArgumentNullException(nameof(number),
+                        "Number shouldn't be null!");
+                }
+
+                // Validate zero or negative number
+                if (number.Value <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(number),
+                        "Number should be greater than zero!");
+                }
+
+                // Print numbers in descending order
+                for (int i = number.Value; i > 0; i -= 4)
+                {
+                    Console.WriteLine($"Item: {i}");
+                }
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
         public static void PrintUpDown(int number)
         {
             Console.WriteLine($"This is Increment!");
