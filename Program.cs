@@ -249,6 +249,37 @@ namespace ConsoleApp1
 
         }
 
+
+        public static void PrintStrTopToDown(string str)
+        {
+            if (string.IsNullOrWhiteSpace(str))
+                return;
+
+            for (int i = str.Length - 1; i >= 0; i--)
+            {
+                if (!char.IsWhiteSpace(str[i]))
+                {
+                    Console.WriteLine($"Char: {str[i]}");
+                }
+            }
+        }
+        public static void PrintStr(string str)
+        {
+            if (string.IsNullOrWhiteSpace(str))
+            {
+                Console.WriteLine("Invalid string.");
+                return;
+            }
+
+            foreach (char ch in str)
+            {
+                if (!char.IsWhiteSpace(ch))
+                {
+                    Console.WriteLine($"Char: {ch}");
+                }
+            }
+        }
+
         public static void PrintNumbersDown(int? number = null)
         {
             try
