@@ -250,6 +250,19 @@ namespace ConsoleApp1
 
         }
 
+        public static void RecursiveMethod(int number)
+        {
+            if (number <= 0)
+            {
+                return;
+            }
+
+            Console.WriteLine($"Item: {number}");
+
+            number -= 4;
+
+            RecursiveMethod(number);
+        }
         public static void GroupWordsAndCount(string str)
         {
             if (string.IsNullOrWhiteSpace(str))
