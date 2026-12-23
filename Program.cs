@@ -6,6 +6,7 @@ namespace ConsoleApp1
     using System;
     using System.Collections;
     using System.Collections.Generic;
+    using System.ComponentModel;
     using System.IO;
     using System.Linq;
     using System.Runtime.CompilerServices;
@@ -249,6 +250,36 @@ namespace ConsoleApp1
 
         }
 
+        public static void GroupWordsAndCount(string str)
+        {
+            if (string.IsNullOrWhiteSpace(str))
+                return;
+
+            var wordCount = new Dictionary<string, int>();
+            char[] _char_sep = new[] {' ', ',', '!', '\n', '\r', '\t' };
+
+            string[] words = str.Split(
+                ' ');
+
+            foreach (string word in words)
+            {
+                 if(string.IsNullOrWhiteSpace(word))
+                    continue;
+                if (wordCount.ContainsKey(word))
+                {
+                    wordCount[word]++;
+                }
+                else
+                {
+                    wordCount[word] = 1;
+                }
+            }
+
+            foreach (var item in wordCount)
+            {
+                Console.WriteLine($"Word: {item.Key}, Count: {item.Value}");
+            }
+        }
         public static void GroupCharAndCount(string str)
         {
             if (string.IsNullOrWhiteSpace(str))
