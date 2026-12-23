@@ -249,7 +249,17 @@ namespace ConsoleApp1
 
 
         }
+        public static int RecursiveMulti(int number)
+        {
+            if (number < 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(number), "Number cannot be negative.");
 
+            if (number == 0 || number == 1)
+                return 1;
+
+            return number * RecursiveMulti(number - 1);
+        }
         public static void RecursiveMethod(int number)
         {
             if (number <= 0)
