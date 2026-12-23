@@ -249,7 +249,33 @@ namespace ConsoleApp1
 
         }
 
+        public static void GroupCharAndCount(string str)
+        {
+            if (string.IsNullOrWhiteSpace(str))
+                return;
 
+            var charCount = new Dictionary<char, int>();
+
+            foreach (char ch in str)
+            {
+                if (char.IsWhiteSpace(ch))
+                    continue;
+
+                if (charCount.ContainsKey(ch))
+                {
+                    charCount[ch]++;
+                }
+                else
+                {
+                    charCount[ch] = 1;
+                }
+            }
+
+            foreach (var item in charCount)
+            {
+                Console.WriteLine($"Character: {item.Key}, Count: {item.Value}");
+            }
+        }
         public static void PrintStrTopToDown(string str)
         {
             if (string.IsNullOrWhiteSpace(str))
